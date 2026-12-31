@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" width="1120" height="250" role="img" aria-label="Aegis SecOps Agent Operational Graph">
+  <rect width="1120" height="250" fill="#0B0D11"/>
+  <rect x="0.5" y="0.5" width="1119" height="249" fill="none" stroke="#222A36"/>
+  <rect x="0" y="0" width="1120" height="3" fill="#4E8CC9"/>
+  <text x="28" y="34" fill="#8BBCEB" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="1.6">AEGIS-SECOPS-AGENT // DETERMINISTIC CORRELATION + AGENTIC CONTAINMENT GRAPH</text>
+
+  <g transform="translate(28,60)">
+    <rect width="235" height="150" fill="#12161E" stroke="#293444"/>
+    <text x="14" y="25" fill="#7D91A8" font-family="ui-monospace, monospace" font-size="10">INGEST // MULTI-PLANE</text>
+    <text x="14" y="52" fill="#F0F5FA" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">Log &amp; Alert Feeds</text>
+    <text x="14" y="80" fill="#A6B7C9" font-family="ui-monospace, monospace" font-size="11">• Linux auth / sshd</text>
+    <text x="14" y="101" fill="#A6B7C9" font-family="ui-monospace, monospace" font-size="11">• Cisco IOS syslog</text>
+    <text x="14" y="122" fill="#A6B7C9" font-family="ui-monospace, monospace" font-size="11">• OT-Sentinel ICS feed</text>
+  </g>
+
+  <line x1="263" y1="135" x2="305" y2="135" stroke="#4E8CC9" stroke-width="2"/>
+  <polygon points="305,130 315,135 305,140" fill="#4E8CC9"/>
+
+  <g transform="translate(315,60)">
+    <rect width="245" height="150" fill="#12161E" stroke="#4E8CC9"/>
+    <text x="14" y="25" fill="#8BBCEB" font-family="ui-monospace, monospace" font-size="10">STAGE 01 // ZERO HALLUCINATION</text>
+    <text x="14" y="52" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">Deterministic Engine</text>
+    <text x="14" y="80" fill="#B9CBE0" font-family="ui-monospace, monospace" font-size="11">• MITRE ATT&amp;CK Mapping</text>
+    <text x="14" y="101" fill="#B9CBE0" font-family="ui-monospace, monospace" font-size="11">• MITRE ATT&amp;CK for ICS</text>
+    <text x="14" y="122" fill="#B9CBE0" font-family="ui-monospace, monospace" font-size="11">• Burst &amp; Pivot Scoring</text>
+  </g>
+
+  <line x1="560" y1="135" x2="602" y2="135" stroke="#4E8CC9" stroke-width="2"/>
+  <polygon points="602,130 612,135 602,140" fill="#4E8CC9"/>
+
+  <g transform="translate(612,60)">
+    <rect width="235" height="150" fill="#16141C" stroke="#B66D77"/>
+    <text x="14" y="25" fill="#E0A3AB" font-family="ui-monospace, monospace" font-size="10">STAGE 02 // OPTIONAL LLM</text>
+    <text x="14" y="52" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">Air-Gap / Local Adapter</text>
+    <text x="14" y="80" fill="#D4C7CA" font-family="ui-monospace, monospace" font-size="11">• Ollama / vLLM Local</text>
+    <text x="14" y="101" fill="#D4C7CA" font-family="ui-monospace, monospace" font-size="11">• OpenAI-Compat API</text>
+    <text x="14" y="122" fill="#D4C7CA" font-family="ui-monospace, monospace" font-size="11">• Offline Safe Fallback</text>
+  </g>
+
+  <line x1="847" y1="135" x2="889" y2="135" stroke="#B66D77" stroke-width="2"/>
+  <polygon points="889,130 899,135 889,140" fill="#B66D77"/>
+
+  <g transform="translate(899,60)">
+    <rect width="193" height="150" fill="#12161E" stroke="#293444"/>
+    <text x="14" y="25" fill="#7D91A8" font-family="ui-monospace, monospace" font-size="10">OUTPUT // ACTIONABLE</text>
+    <text x="14" y="52" fill="#F0F5FA" font-family="ui-monospace, monospace" font-size="13" font-weight="bold">Incident Dossier</text>
+    <text x="14" y="80" fill="#A6B7C9" font-family="ui-monospace, monospace" font-size="11">• Containment Steps</text>
+    <text x="14" y="101" fill="#A6B7C9" font-family="ui-monospace, monospace" font-size="11">• Structured JSON</text>
+    <text x="14" y="122" fill="#A6B7C9" font-family="ui-monospace, monospace" font-size="11">• CI / SOAR Exit Gate</text>
+  </g>
+</svg>

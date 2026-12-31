@@ -1,0 +1,7 @@
+Jan 01 03:11:02 edge-fw01 sshd[4412]: Failed password for invalid user admin from 198.51.100.24 port 51204 ssh2
+Jan 01 03:11:05 edge-fw01 sshd[4415]: Failed password for root from 198.51.100.24 port 51209 ssh2
+Jan 01 03:11:08 edge-fw01 sshd[4418]: Failed password for root from 198.51.100.24 port 51212 ssh2
+Jan 01 03:12:41 core-sw01 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: netops] [Source: 198.51.100.24]
+Jan 01 03:14:10 core-sw01 %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.10.2.99)
+Jan 01 03:16:02 ot-tap01 MODBUS_WRITE_UNAUTH src=10.10.9.44 dst=10.10.1.10 reg=40012 val=1000
+Jan 01 03:16:15 ot-tap01 S7COMM_PLC_STOP src=10.10.9.44 plc=S7-1500-TURBINE-01

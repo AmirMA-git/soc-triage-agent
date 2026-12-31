@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Unit Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Smoke Test CLI on Mixed SOC/OT Sample
+        run: python3 aegis_cli.py --log samples/mixed_soc_ot.log --json-out /tmp/dossier.json
