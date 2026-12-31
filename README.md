@@ -25,6 +25,12 @@ Relying purely on generative language models for security triage introduces unac
   <img src="docs/agent-graph.svg" alt="SOC Triage Agent Operational Architecture" width="100%" />
 </p>
 
+## CLI Incident Dossier Preview
+
+<p align="center">
+  <img src="docs/cli-preview.svg" alt="SOC Triage Agent CLI Output" width="100%" />
+</p>
+
 ---
 
 ## Supported Telemetry Sources
