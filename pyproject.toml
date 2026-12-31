@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soc-triage-agent"
+version = "1.0.0"
+description = "Deterministic + LLM-assisted SOC, NetOps & OT/ICS incident triage CLI."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Amir M. Alimadadi", email = "info@am-alimadadi.com"}]
+
+[project.scripts]
+soc-triage = "aegis_cli:main"
+
+[tool.setuptools]
+packages = ["aegis"]
+py-modules = ["aegis_cli"]
