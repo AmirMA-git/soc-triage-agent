@@ -8,18 +8,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-B66D77?style=flat-square" alt="MIT License" /></a>
 </p>
 
-**Deterministic + LLM-assisted SOC, NetOps, and OT/ICS incident triage CLI that correlates Linux authentication logs, Cisco IOS syslogs, and industrial control alerts into structured MITRE ATT&CK / ICS containment dossiers.**
+Two-stage SOC, NetOps, and OT/ICS incident triage CLI correlating Linux auth logs, Cisco IOS syslogs, and industrial control alerts into MITRE ATT&CK containment dossiers.
 
 ---
 
-## Overview & Design Philosophy
+## Design
 
-Relying purely on generative language models for security triage introduces unacceptable operational risk: models can hallucinate IP addresses, misclassify MITRE technique IDs, or fail outright inside segmented networks without internet access.
+Handing raw logs directly to an LLM for security triage creates avoidable failure modes: models can invent IP addresses, guess MITRE IDs, or break altogether in segmented networks without outbound API access.
 
-`soc-triage-agent` enforces a strict **two-stage architecture**:
-
-1. **Deterministic Correlation Core (`aegis/correlator.py`)**: Uses only the Python standard library to parse multi-plane logs, detect burst authentication anomalies, calculate overall incident severity, map exact MITRE ATT&CK and MITRE ATT&CK for ICS identifiers, and synthesize concrete containment steps.
-2. **Optional Air-Gapped / Local LLM Adapter (`aegis/llm_adapter.py`)**: Connects to local Ollama, vLLM, or any OpenAI-compatible chat completions endpoint to summarize the pre-verified incident JSON into a concise executive brief—falling back cleanly to a deterministic summary whenever offline.
+`soc-triage-agent` separates deterministic parsing from optional summarization. `aegis/correlator.py` runs purely on the Python standard library to extract events, detect brute-force bursts, assign severity, map MITRE ATT&CK and ATT&CK for ICS technique IDs, and build concrete containment actions. If `AEGIS_LLM_ENDPOINT` is configured, `aegis/llm_adapter.py` sends only the structured incident summary to a local Ollama, vLLM, or OpenAI-compatible endpoint for an executive brief, falling back to a deterministic summary whenever offline.
 
 <p align="center">
   <img src="docs/agent-graph.svg" alt="SOC Triage Agent Operational Architecture" width="100%" />
@@ -33,19 +30,19 @@ Relying purely on generative language models for security triage introduces unac
 
 ---
 
-## Supported Telemetry Sources
+## Telemetry Coverage
 
-| Telemetry Plane | Event Patterns Parsed | Mapped MITRE IDs |
+| Source | Parsed Patterns | MITRE IDs |
 | :--- | :--- | :--- |
-| **Linux Authentication** | `sshd` failed password bursts, accepted direct `root` publickey logins | `T1110`, `T1078.003` |
-| **Cisco IOS / Network Ops** | `%SEC_LOGIN-4-LOGIN_FAILED`, `%SYS-5-CONFIG_I` running-config changes | `T1110`, `T1562` |
-| **OT / ICS Telemetry** | `MODBUS_WRITE_UNAUTH`, `S7COMM_PLC_STOP` (compatible with `ics-packet-guard`) | `ICS-T0855`, `ICS-T0816` |
+| Linux Auth | `sshd` failed password bursts, accepted `root` publickey logins | `T1110`, `T1078.003` |
+| Cisco IOS | `%SEC_LOGIN-4-LOGIN_FAILED`, `%SYS-5-CONFIG_I` config modifications | `T1110`, `T1562` |
+| OT / ICS Alerts | `MODBUS_WRITE_UNAUTH`, `S7COMM_PLC_STOP` (compatible with `ics-packet-guard`) | `ICS-T0855`, `ICS-T0816` |
 
 ---
 
-## Usage Guide
+## Usage
 
-### 1. Offline Deterministic Triage
+Run offline deterministic triage:
 
 ```bash
 git clone https://github.com/AmirMA-git/soc-triage-agent.git
@@ -58,7 +55,7 @@ python3 aegis_cli.py \
   --strict
 ```
 
-### 2. Optional Local LLM Brief Enrichment (Ollama / OpenAI-Compatible)
+Optional local LLM brief enrichment:
 
 ```bash
 AEGIS_LLM_ENDPOINT="http://127.0.0.1:11434/v1/chat/completions" \
@@ -67,22 +64,22 @@ AEGIS_LLM_ENDPOINT="http://127.0.0.1:11434/v1/chat/completions" \
   --model llama3.1:8b
 ```
 
-Set `AEGIS_LLM_API_KEY` only if your endpoint requires bearer authentication. Raw credentials are never written to incident dossiers.
+Set `AEGIS_LLM_API_KEY` if your endpoint requires bearer auth. Credentials are never written to output files. Package installation (`pip install .` exposing `soc-triage`) and a slim `Dockerfile` are included.
 
-### CLI Options Reference
+### CLI Flags
 
 | Flag | Default | Description |
 | :--- | :--- | :--- |
 | `--log <path>` | *(required)* | Input syslog, Cisco IOS, or OT alert log file. |
-| `--incident-id <id>` | `INC-2027-001` | Identifier assigned to the generated incident dossier. |
+| `--incident-id <id>` | `INC-2027-001` | Identifier assigned to the incident dossier. |
 | `--llm-endpoint <url>` | `$AEGIS_LLM_ENDPOINT` | Optional OpenAI-compatible chat completions URL. |
-| `--model <name>` | `llama3.1:8b` | Model identifier sent to the LLM endpoint when enabled. |
-| `--json-out <path>` | *(none)* | Export full structured dossier and containment playbook as JSON. |
-| `--strict` | `false` | Return exit code `2` if incident severity is `HIGH` or `CRITICAL`. |
+| `--model <name>` | `llama3.1:8b` | Model name sent to the LLM endpoint. |
+| `--json-out <path>` | *(none)* | Write structured dossier and containment steps as JSON. |
+| `--strict` | `false` | Exit with code `2` on `HIGH` or `CRITICAL` severity. |
 
 ---
 
-## Testing & Repository Structure
+## Testing & Layout
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -92,20 +89,20 @@ python3 -m unittest discover -s tests -v
 soc-triage-agent/
 ├── aegis/
 │   ├── __init__.py
-│   ├── correlator.py           # Deterministic log parsers, MITRE mapping & playbooks
-│   └── llm_adapter.py          # Optional Ollama / OpenAI-compatible executive brief adapter
+│   ├── correlator.py           # Deterministic parsers, MITRE mapping & playbooks
+│   └── llm_adapter.py          # Optional Ollama / OpenAI-compatible brief adapter
 ├── aegis_cli.py                # CLI entrypoint
-├── samples/mixed_soc_ot.log    # Multi-plane Linux + Cisco IOS + OT/ICS test fixture
-├── tests/test_correlator.py    # Automated unit tests
-└── .github/workflows/ci.yml    # GitHub Actions verification pipeline
+├── pyproject.toml              # PEP 621 package metadata (soc-triage entrypoint)
+├── Dockerfile                  # Python 3.12 slim image
+├── samples/mixed_soc_ot.log    # Linux + Cisco IOS + OT/ICS fixture
+├── tests/test_correlator.py    # Unit tests
+└── .github/workflows/ci.yml    # GitHub Actions CI
 ```
 
 ---
 
-## Responsible Use & Legal Notice
+## Responsible Use & License
 
-This tool is built exclusively for **authorized defensive security operations, incident response, and network diagnostics**. Users bear sole legal and operational responsibility for ensuring authorized deployment; the author accepts zero liability for misuse. See [LEGAL_NOTICE.md](LEGAL_NOTICE.md).
+Built for authorized defensive security operations, incident response, and network diagnostics. Users bear sole legal and operational responsibility for authorized use; the author accepts no liability for misuse. See [LEGAL_NOTICE.md](LEGAL_NOTICE.md) and [SECURITY.md](SECURITY.md).
 
-## License
-
-Released under the [MIT License](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
+MIT License. See [LICENSE](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
